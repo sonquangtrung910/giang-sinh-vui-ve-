@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Christmas Tree ♡</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='50' font-size='52'>🎄</text></svg>" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-background-mode="preset" data-background-preset="midnight-emerald">
+  <div id="app-shell">
+    <!-- Live 3D Three.js Canvas -->
+    <canvas
+      id="tree-canvas"
+      data-testid="tree-canvas"
+      data-background-mode="preset"
+      data-background-preset="midnight-emerald"
+      aria-label="Cây thông Noel 3D tương tác"
+    ></canvas>
+
+    <!-- Welcome Gate Overlay -->
+    <section
+      id="welcome-overlay"
+      data-testid="welcome-overlay"
+      class="welcome-overlay"
+      aria-labelledby="welcome-headline"
+    >
+      <div class="welcome-card">
+        <div class="welcome-ornament-line" aria-hidden="true">
+          <span class="sparkle-dot">✦</span>
+          <span class="ornament-rule"></span>
+          <span class="sparkle-star">❄</span>
+          <span class="ornament-rule"></span>
+          <span class="sparkle-dot">✦</span>
+        </div>
+        <p id="welcome-names" class="welcome-names"></p>
+        <h1 id="welcome-headline" data-testid="welcome-headline" class="welcome-headline">
+          Merry Christmas
+        </h1>
+        <p id="welcome-subtitle" data-testid="welcome-subtitle" class="welcome-subtitle"></p>
+        <button
+          id="welcome-enter-btn"
+          data-testid="welcome-enter-btn"
+          type="button"
+          class="btn-primary welcome-enter-btn"
+        >
+          Mở món quà của anh
+        </button>
+      </div>
+    </section>
+
+    <!-- HUD Layer (non-interactive container; buttons re-enable pointer-events) -->
+    <div id="hud" class="hud" hidden aria-hidden="true">
+      <header class="hud-top">
+        <div class="hud-brand-group">
+          <div id="hud-site-title" class="hud-site-title">Our Christmas Tree ♡</div>
+          <div id="memory-progress" data-testid="memory-progress" class="memory-progress">
+            Đã mở 0/23 kỷ niệm
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button
+            id="open-letter-btn"
+            data-testid="open-letter-btn"
+            type="button"
+            class="hud-btn hud-btn-accent"
+          >
+            <span aria-hidden="true">✉</span>
+            <span>Thư Giáng sinh</span>
+          </button>
+
+          <button
+            id="music-toggle-btn"
+            data-testid="music-toggle-btn"
+            data-music-playing="false"
+            data-music-mode="builtin"
+            type="button"
+            class="hud-btn"
+          >
+            <span class="music-icon" aria-hidden="true">♪</span>
+            <span id="music-btn-label" class="music-btn-label">Silent Night</span>
+          </button>
+
+          <button
+            id="change-music-btn"
+            data-testid="change-music-btn"
+            type="button"
+            class="hud-btn"
+            title="Chọn hoặc tải nhạc Giáng sinh mới"
+          >
+            <span aria-hidden="true">♫</span>
+            <span>Đổi nhạc</span>
+          </button>
+
+          <button
+            id="reset-view-btn"
+            data-testid="reset-view-btn"
+            type="button"
+            class="hud-btn"
+            title="Đưa góc nhìn về mặc định"
+          >
+            <span aria-hidden="true">⟲</span>
+            <span>Góc nhìn</span>
+          </button>
+
+          <button
+            id="open-customizer-btn"
+            data-testid="open-customizer-btn"
+            type="button"
+            class="hud-btn"
+          >
+            <span aria-hidden="true">✎</span>
+            <span>Tùy chỉnh</span>
+          </button>
+        </div>
+      </header>
+
+      <aside
+        id="floating-quote"
+        data-testid="floating-quote"
+        class="floating-quote"
+      ></aside>
+
+      <div
+        id="signpost-hud"
+        data-testid="signpost-hud"
+        class="signpost-hud"
+      ></div>
+
+      <div
+        id="tree-hint"
+        data-testid="tree-hint"
+        class="tree-hint"
+      ></div>
+    </div>
+
+    <!-- 3D Hover Tooltip -->
+    <div
+      id="hover-tooltip"
+      data-testid="hover-tooltip"
+      class="hover-tooltip"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <div id="hover-tooltip-title" class="hover-tooltip-title"></div>
+      <div id="hover-tooltip-subtitle" class="hover-tooltip-subtitle"></div>
+    </div>
+
+    <!-- Memory Modal (Star, Ornaments, Gift Boxes) -->
+    <div
+      id="memory-modal"
+      data-testid="memory-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="memory-modal-title"
+      hidden
+      aria-hidden="true"
+    >
+      <div id="memory-modal-card" class="memory-card theme-cream">
+        <button
+          id="memory-modal-close-btn"
+          data-testid="memory-modal-close-btn"
+          type="button"
+          class="modal-close-btn"
+          aria-label="Đóng hộp kỷ niệm"
+        >
+          ✕
+        </button>
+
+        <div class="memory-card-header">
+          <span id="memory-modal-badge" data-testid="memory-modal-badge" class="memory-badge"></span>
+          <span id="memory-modal-date" data-testid="memory-modal-date" class="memory-date" hidden></span>
+        </div>
+
+        <h2 id="memory-modal-title" data-testid="memory-modal-title" class="memory-title"></h2>
+        <p id="memory-modal-subtitle" data-testid="memory-modal-subtitle" class="memory-subtitle"></p>
+        <div class="memory-divider" aria-hidden="true">✦</div>
+        <p id="memory-modal-message" data-testid="memory-modal-message" class="memory-message"></p>
+
+        <div class="memory-nav">
+          <button
+            id="memory-modal-prev-btn"
+            data-testid="memory-modal-prev-btn"
+            type="button"
+            class="btn-secondary"
+          >
+            ← Kỷ niệm trước
+          </button>
+          <button
+            id="memory-modal-next-btn"
+            data-testid="memory-modal-next-btn"
+            type="button"
+            class="btn-secondary"
+          >
+            Kỷ niệm tiếp →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Love Letter Modal -->
+    <div
+      id="letter-modal"
+      data-testid="letter-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="letter-title"
+      hidden
+      aria-hidden="true"
+    >
+      <div class="letter-paper">
+        <button
+          id="letter-close-btn"
+          data-testid="letter-close-btn"
+          type="button"
+          class="modal-close-btn modal-close-btn-dark"
+          aria-label="Đóng thư"
+        >
+          ✕
+        </button>
+
+        <div class="letter-top-meta">
+          <span id="letter-envelope-label" data-testid="letter-envelope-label" class="letter-seal-pill"></span>
+          <span id="letter-date" data-testid="letter-date" class="letter-date"></span>
+        </div>
+
+        <h2 id="letter-title" data-testid="letter-title" class="letter-title"></h2>
+        <p id="letter-salutation" data-testid="letter-salutation" class="letter-salutation"></p>
+
+        <div id="letter-body" data-testid="letter-body" class="letter-body"></div>
+
+        <div class="letter-signoff">
+          <p id="letter-closing" data-testid="letter-closing" class="letter-closing"></p>
+          <p id="letter-signature" data-testid="letter-signature" class="letter-signature"></p>
+        </div>
+
+        <div class="letter-actions">
+          <button
+            id="letter-skip-btn"
+            data-testid="letter-skip-btn"
+            type="button"
+            class="btn-secondary btn-light-surface"
+          >
+            Hiện toàn bộ thư
+          </button>
+          <button
+            id="letter-replay-btn"
+            data-testid="letter-replay-btn"
+            type="button"
+            class="btn-secondary btn-light-surface"
+          >
+            Đọc lại từ đầu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customization Drawer -->
+    <aside
+      id="customizer-drawer"
+      data-testid="customizer-drawer"
+      class="customizer-drawer"
+      aria-label="Bảng tùy chỉnh cây thông"
+      hidden
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title">Tùy chỉnh món quà</h2>
+          <p class="drawer-subtitle">Mọi thay đổi được lưu trực tiếp vào cấu hình cây thông</p>
+        </div>
+        <button
+          id="close-customizer-btn"
+          data-testid="close-customizer-btn"
+          type="button"
+          class="modal-close-btn"
+          aria-label="Đóng tùy chỉnh"
+        >
+          ✕
+        </button>
+      </div>
+
+      <nav class="drawer-tabs" role="tablist" aria-label="Nhóm tùy chỉnh">
+        <button
+          id="tab-general"
+          data-testid="tab-general"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="drawer-tab active"
+          data-tab="general"
+        >
+          Chung &amp; Nền
+        </button>
+        <button
+          id="tab-tree"
+          data-testid="tab-tree"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="drawer-tab"
+          data-tab="tree"
+        >
+          Sao &amp; Trang trí
+        </button>
+        <button
+          id="tab-gifts-letter"
+          data-testid="tab-gifts-letter"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="drawer-tab"
+          data-tab="gifts-letter"
+        >
+          Quà &amp; Thư
+        </button>
+        <button
+          id="tab-music"
+          data-testid="tab-music"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="drawer-tab"
+          data-tab="music"
+        >
+          ♪ Âm nhạc
+        </button>
+      </nav>
+
+      <div class="drawer-body">
+        <!-- Tab 1: General & Atmosphere -->
+        <section id="panel-general" class="drawer-panel active" role="tabpanel" aria-labelledby="tab-general">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Tiêu đề trang</span>
+              <input id="input-site-title" type="text" maxlength="120" />
+            </label>
+            <div class="form-row-2">
+              <label class="form-field">
+                <span>Tên người nhận</span>
+                <input id="input-recipient-name" type="text" maxlength="80" />
+              </label>
+              <label class="form-field">
+                <span>Tên người gửi</span>
+                <input id="input-sender-name" type="text" maxlength="80" />
+              </label>
+            </div>
+            <label class="form-field">
+              <span>Tiêu đề màn chào mừng</span>
+              <input id="input-welcome-headline" data-testid="input-welcome-headline" type="text" maxlength="120" />
+            </label>
+            <label class="form-field">
+              <span>Lời dẫn chào mừng</span>
+              <textarea id="input-welcome-subtitle" rows="2" maxlength="300"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Chữ nút mở quà</span>
+              <input id="input-welcome-button-text" type="text" maxlength="80" />
+            </label>
+            <label class="form-field">
+              <span>Gợi ý tương tác dưới cây thông</span>
+              <textarea id="input-tree-hint" rows="2" maxlength="300"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Bảng gỗ (Signpost)</span>
+              <textarea id="input-signpost-text" rows="2" maxlength="200"></textarea>
+            </label>
+            <label class="form-field">
+              <span>Câu trích dẫn nổi (Floating Quote)</span>
+              <textarea id="input-floating-quote" rows="3" maxlength="300"></textarea>
+            </label>
+
+            <hr class="section-sep" />
+
+            <label class="form-field">
+              <span>Không gian nền có sẵn</span>
+              <select id="input-background-preset" data-testid="input-background-preset">
+                <option value="midnight-emerald">Midnight Emerald (Đêm ngọc lục bảo)</option>
+                <option value="starry-crimson">Starry Crimson (Đêm sao đỏ nhung)</option>
+                <option value="aurora-frost">Aurora Frost (Cực quang băng giá)</option>
+                <option value="velvet-noel">Velvet Noel (Đêm Noel tím nhung)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>URL ảnh nền tùy chỉnh</span>
+              <div class="input-with-btn">
+                <input id="input-custom-bg-url" data-testid="input-custom-bg-url" type="text" placeholder="https://... hoặc /uploads/..." />
+                <button id="clear-bg-btn" data-testid="clear-bg-btn" type="button" class="btn-small">Xóa</button>
+              </div>
+            </label>
+
+            <label class="form-field">
+              <span>Tải ảnh nền từ máy (PNG/JPG/WEBP ≤ 10MB)</span>
+              <input id="input-bg-file" data-testid="input-bg-file" type="file" accept="image/*" />
+              <span id="bg-upload-status" class="upload-status"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Tab 2: Star & Ornaments -->
+        <section id="panel-tree" class="drawer-panel" role="tabpanel" aria-labelledby="tab-tree" hidden>
+          <div class="editor-card">
+            <h3 class="editor-card-title">Ngôi sao đỉnh cây thông</h3>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Tiêu đề ngôi sao</span>
+                <input id="input-star-title" type="text" />
+              </label>
+              <label class="form-field">
+                <span>Phụ đề</span>
+                <input id="input-star-subtitle" type="text" />
+              </label>
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Nhãn ngày</span>
+                  <input id="input-star-date" type="text" />
+                </label>
+                <label class="form-field">
+                  <span>Giao diện thẻ</span>
+                  <select id="input-star-theme">
+                    <option value="cream">Cream (Kem ấm)</option>
+                    <option value="emerald">Emerald (Ngọc lục bảo)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Lời nhắn điều ước</span>
+                <textarea id="input-star-message" rows="3"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-list-header">
+            <h3 class="editor-card-title">Đồ trang trí trên cây (<span id="ornament-count-label">18</span>)</h3>
+            <button id="add-ornament-btn" type="button" class="btn-small btn-accent">+ Thêm đồ trang trí</button>
+          </div>
+          <div id="ornament-editor-list" class="editor-list"></div>
+        </section>
+
+        <!-- Tab 3: Gifts & Love Letter -->
+        <section id="panel-gifts-letter" class="drawer-panel" role="tabpanel" aria-labelledby="tab-gifts-letter" hidden>
+          <div class="editor-list-header">
+            <h3 class="editor-card-title">Hộp quà dưới gốc cây (<span id="gift-count-label">4</span>)</h3>
+            <button id="add-gift-btn" type="button" class="btn-small btn-accent">+ Thêm hộp quà</button>
+          </div>
+          <div id="gift-editor-list" class="editor-list"></div>
+
+          <hr class="section-sep" />
+
+          <div class="editor-card">
+            <h3 class="editor-card-title">Thư Giáng sinh</h3>
+            <div class="form-grid">
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Nhãn phong bì</span>
+                  <input id="input-letter-envelope-label" type="text" />
+                </label>
+                <label class="form-field">
+                  <span>Nhãn ngày</span>
+                  <input id="input-letter-date" type="text" />
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Tiêu đề thư</span>
+                <input id="input-letter-title" type="text" />
+              </label>
+              <label class="form-field">
+                <span>Lời chào mở đầu</span>
+                <input id="input-letter-salutation" type="text" />
+              </label>
+              <label class="form-field">
+                <span>Nội dung các đoạn thư (cách nhau bằng dòng trống)</span>
+                <textarea id="input-letter-paragraphs" rows="7"></textarea>
+              </label>
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Lời kết</span>
+                  <input id="input-letter-closing" type="text" />
+                </label>
+                <label class="form-field">
+                  <span>Chữ ký</span>
+                  <input id="input-letter-signature" type="text" />
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Tốc độ gõ chữ (ms/ký tự: 5–200)</span>
+                <input id="input-letter-speed" type="number" min="5" max="200" step="1" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Music -->
+        <section id="panel-music" class="drawer-panel" role="tabpanel" aria-labelledby="tab-music" hidden>
+          <div class="form-grid">
+            <div class="music-preview-bar">
+              <div class="music-preview-info">
+                <span class="music-preview-label">Nhạc đang chọn</span>
+                <span id="music-preview-name" class="music-preview-name">Silent Night (Hộp nhạc Giáng sinh)</span>
+              </div>
+              <button
+                id="preview-music-btn"
+                data-testid="preview-music-btn"
+                type="button"
+                class="btn-small btn-accent"
+              >
+                ▶ Nghe thử
+              </button>
+            </div>
+
+            <label class="form-field">
+              <span>Chọn giai điệu hộp nhạc Giáng sinh có sẵn</span>
+              <select id="input-builtin-track" data-testid="input-builtin-track">
+                <option value="silent-night">Silent Night (Hộp nhạc Giáng sinh)</option>
+                <option value="jingle-bells">Jingle Bells (Chuông Ngân Vang)</option>
+                <option value="we-wish-you">We Wish You a Merry Christmas</option>
+                <option value="o-christmas-tree">O Christmas Tree (Cây Thông Noel)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Tên bản nhạc hiển thị</span>
+              <input id="input-track-title" data-testid="input-track-title" type="text" />
+            </label>
+
+            <label class="form-field">
+              <span>Âm lượng nhạc nền</span>
+              <div class="volume-row">
+                <input id="input-music-volume" data-testid="input-music-volume" type="range" min="0" max="100" value="75" />
+                <span id="music-volume-value" class="volume-value">75%</span>
+              </div>
+            </label>
+
+            <label class="form-checkbox">
+              <input id="input-music-enabled" type="checkbox" />
+              <span>Tự động phát nhạc khi mở món quà</span>
+            </label>
+
+            <hr class="section-sep" />
+
+            <label class="form-field">
+              <span>Tải nhạc của riêng bạn từ máy (MP3/WAV/OGG/M4A ≤ 20MB)</span>
+              <div class="file-upload-box">
+                <input id="input-audio-file" data-testid="input-audio-file" type="file" accept="audio/*" />
+              </div>
+              <span id="audio-upload-status" class="upload-status"></span>
+            </label>
+
+            <label class="form-field">
+              <span>Hoặc dán URL nhạc tùy chỉnh (để trống để phát hộp nhạc có sẵn)</span>
+              <div class="input-with-btn">
+                <input id="input-custom-audio-url" data-testid="input-custom-audio-url" type="text" placeholder="https://... hoặc /uploads/..." />
+                <button id="clear-audio-btn" data-testid="clear-audio-btn" type="button" class="btn-small">Xóa</button>
+              </div>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <div class="drawer-footer">
+        <div id="drawer-toast" class="drawer-toast" role="status" aria-live="polite" hidden></div>
+        <div class="drawer-footer-actions">
+          <button
+            id="reset-config-btn"
+            data-testid="reset-config-btn"
+            type="button"
+            class="btn-secondary"
+          >
+            Khôi phục mặc định
+          </button>
+          <button
+            id="save-config-btn"
+            data-testid="save-config-btn"
+            type="button"
+            class="btn-primary"
+          >
+            Lưu thay đổi
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Hidden Audio Element for Custom Track -->
+    <audio id="custom-audio-player" preload="none" hidden></audio>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

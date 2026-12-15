@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "siteTitle": "Our Christmas Tree ♡",
+  "recipientName": "Em yêu",
+  "senderName": "Anh",
+  "welcomeHeadline": "Merry Christmas",
+  "welcomeSubtitle": "Một mùa Giáng sinh nữa, anh có điều muốn gửi đến em... ♡",
+  "welcomeButtonText": "Mở món quà của anh",
+  "treeSectionHint": "Chạm vào từng món đồ trang trí và phong thư dưới cây thông để mở lời nhắn dành riêng cho em",
+  "signpostText": "You are\nmy Christmas gift ♡",
+  "floatingQuote": "Cùng nhau,\nđón thêm thật nhiều\nmùa Giáng sinh nữa nhé! ♡",
+  "backgroundPreset": "midnight-emerald",
+  "customBackgroundUrl": "",
+  "star": {
+    "id": "star-wish",
+    "category": "star",
+    "title": "Ngôi Sao Giáng Sinh Của Riêng Hai Đứa",
+    "subtitle": "Điều ước lớn nhất đêm Noel",
+    "message": "Chúc em một mùa Giáng sinh thật bình yên, ấm áp và rạng rỡ như ánh sáng của ngôi sao trên đỉnh cây thông này. Cảm ơn em vì đã bước vào cuộc đời anh, khiến những ngày bình thường nhất cũng trở nên dịu dàng và đáng nhớ. Điều ước lớn nhất của anh không chỉ là mùa Noel năm nay, mà là tất cả những mùa đông sau này, anh vẫn luôn được nắm tay em thật chặt.",
+    "dateLabel": "25 . 12 . 2026",
+    "x": 50,
+    "y": 7.5,
+    "theme": "cream"
+  },
+  "ornaments": [
+    {
+      "id": "red-1",
+      "category": "redBauble",
+      "title": "Giáng sinh an lành nhé",
+      "subtitle": "Lời chúc nhỏ đầu tiên",
+      "message": "Mong những ngày cuối năm của em luôn nhẹ nhàng như bông tuyết rơi ngoài hiên. Dù ngoài trời có lạnh đến đâu, chỉ cần nhớ đến anh, trái tim em sẽ luôn ấm áp.",
+      "x": 59,
+      "y": 27.5,
+      "theme": "cream"
+    },
+    {
+      "id": "gold-1",
+      "category": "goldBauble",
+      "title": "Lần đầu tiên mình đón gió lạnh cùng nhau",
+      "subtitle": "Kỷ niệm vàng 01",
+      "message": "Anh vẫn nhớ rõ cảm giác tay chạm tay giữa buổi tối se lạnh hôm ấy. Em cười rất khẽ, còn anh thì biết mình đã tìm thấy điều ấm áp nhất của cả mùa đông.",
+      "dateLabel": "Kỷ niệm ngọt ngào",
+      "x": 41,
+      "y": 27.5,
+      "theme": "emerald"
+    },
+    {
+      "id": "heart-1",
+      "category": "heart",
+      "title": "Cảm ơn em vì đã ở đây",
+      "subtitle": "Nhắn gửi từ trái tim",
+      "message": "Cảm ơn em vì sự dịu dàng, kiên nhẫn và nụ cười luôn làm mọi mệt mỏi của anh tan biến. Có em bên cạnh là món quà Giáng sinh tuyệt vời nhất mà anh từng có.",
+      "x": 27,
+      "y": 51,
+      "theme": "cream"
+    },
+    {
+      "id": "red-2",
+      "category": "redBauble",
+      "title": "Luôn thật khỏe mạnh và rạng rỡ",
+      "subtitle": "Lời chúc nhỏ 02",
+      "message": "Đừng thức khuya quá và nhớ mặc thật ấm mỗi khi ra ngoài nhé. Sức khỏe và niềm vui của em luôn là điều anh quan tâm nhất.",
+      "x": 34,
+      "y": 40,
+      "theme": "emerald"
+    },
+    {
+      "id": "bell-1",
+      "category": "bell",
+      "title": "Chuyến đi mùa đông đầu năm mới",
+      "subtitle": "Điều mong ước tương lai",
+      "message": "Anh mong tụi mình sẽ có thêm thật nhiều chuyến đi xa cùng nhau — nơi có tách cà phê sáng sớm, tiếng cười giòn tan và những tấm ảnh chụp chung không cần tạo dáng.",
+      "x": 50,
+      "y": 65,
+      "theme": "cream"
+    },
+    {
+      "id": "gold-2",
+      "category": "goldBauble",
+      "title": "Những tối nói chuyện quên cả giờ",
+      "subtitle": "Kỷ niệm vàng 02",
+      "message": "Có những hôm chẳng có chuyện gì to tát, chỉ kể cho nhau nghe vài điều vụn vặt trong ngày mà vẫn cười đến tận khuya. Hóa ra hạnh phúc đôi khi giản dị đến thế.",
+      "dateLabel": "Nhớ mãi",
+      "x": 62,
+      "y": 59,
+      "theme": "emerald"
+    },
+    {
+      "id": "red-3",
+      "category": "redBauble",
+      "title": "Bình an trong từng bước đi",
+      "subtitle": "Lời chúc nhỏ 03",
+      "message": "Chúc công việc và mọi dự định của em trong năm mới đều suôn sẻ, hanh thông. Nếu có lúc nào mệt quá, cứ quay lại tựa vào vai anh nhé.",
+      "x": 72,
+      "y": 51,
+      "theme": "cream"
+    },
+    {
+      "id": "snowflake-1",
+      "category": "snowflake",
+      "title": "Em là điều duy nhất không trùng lặp",
+      "subtitle": "Bông tuyết pha lê",
+      "message": "Người ta nói chẳng có hai bông tuyết nào giống hệt nhau. Với anh, em cũng là điều đặc biệt duy nhất trên thế giới này — không ai có thể thay thế được.",
+      "x": 50,
+      "y": 38,
+      "theme": "emerald"
+    },
+    {
+      "id": "red-4",
+      "category": "redBauble",
+      "title": "Nụ cười luôn ở trên môi em",
+      "subtitle": "Lời chúc nhỏ 04",
+      "message": "Mỗi khi em cười, cả bầu trời xung quanh anh như sáng bừng lên. Chúc em luôn giữ được sự hồn nhiên và ánh mắt lấp lánh như bây giờ.",
+      "x": 38,
+      "y": 60,
+      "theme": "cream"
+    },
+    {
+      "id": "bell-2",
+      "category": "bell",
+      "title": "Thêm nhiều cái ôm thật lâu",
+      "subtitle": "Điều mong ước tương lai",
+      "message": "Anh mong năm tới mình sẽ gặp nhau nhiều hơn, ôm nhau lâu hơn và ít phải nói câu 'nhớ em qua màn hình' hơn nữa.",
+      "x": 33,
+      "y": 74,
+      "theme": "emerald"
+    },
+    {
+      "id": "gold-3",
+      "category": "goldBauble",
+      "title": "Bữa tối ấm áp dưới ánh đèn vàng",
+      "subtitle": "Kỷ niệm vàng 03",
+      "message": "Món ăn hôm ấy rất ngon, nhưng thứ khiến anh nhớ mãi lại là ánh mắt em phản chiếu dưới ánh đèn vàng ấm. Khoảnh khắc ấy anh muốn lưu giữ mãi.",
+      "dateLabel": "Một tối đáng nhớ",
+      "x": 20,
+      "y": 65,
+      "theme": "cream"
+    },
+    {
+      "id": "heart-2",
+      "category": "heart",
+      "title": "Yêu em theo cách dịu dàng nhất",
+      "subtitle": "Nhắn gửi từ trái tim",
+      "message": "Anh có thể không giỏi nói những lời hoa mỹ mỗi ngày, nhưng anh luôn muốn dùng sự chân thành và có mặt đúng lúc để chứng minh em quan trọng với anh nhường nào.",
+      "x": 79,
+      "y": 64,
+      "theme": "emerald"
+    },
+    {
+      "id": "red-5",
+      "category": "redBauble",
+      "title": "Giáng sinh tràn ngập phép màu",
+      "subtitle": "Lời chúc nhỏ 05",
+      "message": "Chúc mọi điều tốt đẹp, dịu dàng và may mắn nhất của mùa lễ hội năm nay sẽ gõ cửa trái tim em.",
+      "x": 66,
+      "y": 74,
+      "theme": "cream"
+    },
+    {
+      "id": "gold-4",
+      "category": "goldBauble",
+      "title": "Giai điệu bài hát của riêng chúng mình",
+      "subtitle": "Kỷ niệm vàng 04",
+      "message": "Mỗi lần nghe lại giai điệu ấy, anh lại bất giác mỉm cười vì nhớ đến em. Âm nhạc có thể dừng lại, nhưng cảm xúc khi nghĩ về em thì chưa bao giờ ngừng.",
+      "dateLabel": "Bản nhạc quen",
+      "x": 22,
+      "y": 81,
+      "theme": "emerald"
+    },
+    {
+      "id": "heart-3",
+      "category": "heart",
+      "title": "Luôn chọn em, hôm nay và sau này",
+      "subtitle": "Nhắn gửi từ trái tim",
+      "message": "Giữa hàng vạn người ngoài kia, trái tim anh vẫn luôn tìm đường về phía em. Cảm ơn em đã cho anh cơ hội được thương em.",
+      "x": 50,
+      "y": 49,
+      "theme": "cream"
+    },
+    {
+      "id": "gold-5",
+      "category": "goldBauble",
+      "title": "Khoảnh khắc em dựa vào vai anh",
+      "subtitle": "Kỷ niệm vàng 05",
+      "message": "Đó là lúc anh thấy mình mạnh mẽ hơn bao giờ hết — chỉ cần em tin tưởng và tựa vào, anh sẵn sàng che chở cho em trước mọi giông gió.",
+      "dateLabel": "Khoảnh khắc bình yên",
+      "x": 42,
+      "y": 83,
+      "theme": "emerald"
+    },
+    {
+      "id": "bell-3",
+      "category": "bell",
+      "title": "Nhiều mùa Noel nữa bên nhau",
+      "subtitle": "Điều mong ước tương lai",
+      "message": "Khi tiếng chuông Noel ngân vang, anh chỉ ước rằng mùa Giáng sinh năm sau, năm sau nữa, và rất nhiều năm sau, người đứng cạnh anh dưới ánh đèn thông vẫn là em.",
+      "x": 57,
+      "y": 83,
+      "theme": "cream"
+    },
+    {
+      "id": "heart-4",
+      "category": "heart",
+      "title": "Ngọn lửa nhỏ sưởi ấm mùa đông",
+      "subtitle": "Nhắn gửi từ trái tim",
+      "message": "Càng đến gần những ngày cuối năm, anh càng trân trọng từng phút giây có em. Thương em thật nhiều, cô gái nhỏ của anh!",
+      "x": 65,
+      "y": 40,
+      "theme": "emerald"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "gift-1",
+      "label": "Hộp quà 01",
+      "title": "Bí mật dưới dải ruy băng đỏ",
+      "memoryTag": "Điều anh muốn thú nhận",
+      "message": "Thật ra mỗi lần chuẩn bị gặp em, anh đều hồi hộp như lần đầu tiên. Anh luôn muốn mình trông thật chỉn chu và làm em vui vẻ ngay khoảnh khắc hai đứa nhìn thấy nhau.",
+      "boxTheme": "wine"
+    },
+    {
+      "id": "gift-2",
+      "label": "Hộp quà 02",
+      "title": "Chiếc vé hẹn hò Giáng sinh",
+      "memoryTag": "Phiếu hẹn đặc biệt",
+      "message": "Hộp quà này tặng em một buổi tối không lo nghĩ: một bữa tối ấm cúng, một ly cacao nóng thơm lừng, một vòng dạo phố ngắm đèn Giáng sinh và vô số cái ôm thật chặt — hiệu lực bất kỳ lúc nào em muốn!",
+      "boxTheme": "emerald"
+    },
+    {
+      "id": "gift-3",
+      "label": "Hộp quà 03",
+      "title": "Lý do anh thích nụ cười của em",
+      "memoryTag": "Ghi chú bí mật",
+      "message": "Em có biết không, nụ cười của em có một siêu năng lực kỳ lạ: chỉ cần nhìn thấy em vui, mọi áp lực hay căng thẳng cả ngày của anh đều tự động tan biến mất.",
+      "boxTheme": "gold"
+    },
+    {
+      "id": "gift-4",
+      "label": "Hộp quà 04",
+      "title": "Lời hứa cho năm mới sắp tới",
+      "memoryTag": "Điều cất giữ riêng",
+      "message": "Bước sang năm mới, anh hứa sẽ lắng nghe em nhiều hơn, kiên nhẫn hơn và cùng em đi qua từng cột mốc mới thật rực rỡ. Cảm ơn em vì đã luôn ở bên anh!",
+      "boxTheme": "cream"
+    }
+  ],
+  "loveLetter": {
+    "envelopeLabel": "For you ♡",
+    "title": "Gửi em trong đêm Giáng sinh an lành",
+    "salutation": "Em yêu thương,",
+    "paragraphs": [
+      "Khi những cơn gió lạnh đầu đông bắt đầu thổi qua và ánh đèn vàng Giáng sinh thắp sáng khắp các con phố, anh lại ngồi xuống và nghĩ về em — về những ngày tháng tuyệt đẹp mà chúng mình đã cùng nhau đi qua.",
+      "Cảm ơn em đã đến bên anh, không chỉ mang theo nụ cười rạng rỡ mà còn mang đến sự bình yên mà trước đây anh chưa từng nghĩ mình sẽ có được. Ở bên em, những điều nhỏ bé nhất cũng hóa thành kỷ niệm quý giá.",
+      "Mùa Giáng sinh này, anh tạo nên cây thông nhỏ này như một khu vườn kỷ niệm của riêng hai đứa. Mỗi quả châu, mỗi chiếc chuông hay trái tim trên cây đều giữ một lời nhắn mà anh muốn em luôn nhớ mỗi khi mở ra xem.",
+      "Anh chúc em một mùa Noel thật ấm áp, hạnh phúc và luôn được yêu thương trọn vẹn. Dù mai này cuộc sống có bận rộn đến đâu, mong em hãy luôn nhớ rằng luôn có anh ở đây — sẵn sàng nắm tay em đi qua mọi mùa đông."
+    ],
+    "closing": "Thương em thật nhiều,",
+    "signature": "Người luôn hướng về em ♡",
+    "dateLabel": "Đêm Giáng sinh • Mùa đông 2026",
+    "typewriterSpeedMs": 22
+  },
+  "music": {
+    "enabledByDefault": true,
+    "builtInTrack": "silent-night",
+    "customAudioUrl": "",
+    "trackTitle": "Silent Night (Hộp nhạc Giáng sinh)"
+  }
+}
